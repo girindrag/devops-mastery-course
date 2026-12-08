@@ -1,0 +1,13 @@
+# Track 8 Lab (Day 40): Kubernetes Service manifest
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-health
+spec:
+  type: ClusterIP
+  selector:
+    app: devops-health
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

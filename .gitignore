@@ -1,0 +1,14 @@
+.DS_Store
+.progress.json
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+videos/*.mp4
+videos/*.mkv
+videos/*.webm
+videos/*.part
+videos/*/
+exercises/07_terraform/.terraform/
+exercises/07_terraform/terraform.tfstate*
+exercises/07_terraform/generated_*.json

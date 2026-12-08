@@ -1,0 +1,39 @@
+# Track 8 Lab (Day 40): Kubernetes Deployment manifest
+# Apply locally with: kubectl apply -f exercises/08_kubernetes/
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-health
+  labels:
+    app: devops-health
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devops-health
+  template:
+    metadata:
+      labels:
+        app: devops-health
+    spec:
+      containers:
+        - name: app
+          image: devops-health:1.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_ENV
+              value: "k8s-local"
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "200m"
+              memory: "128Mi"

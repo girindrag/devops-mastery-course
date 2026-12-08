@@ -1,0 +1,33 @@
+# Track 5 Exercise (Day 25): GitHub Actions CI Workflow
+# Task: Add a Python version matrix (`["3.12", "3.13"]`) and a shellcheck/bash syntax step.
+name: DevOps Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check Bash scripts syntax
+        run: |
+          for script in exercises/*.sh; do
+            bash -n "$script"
+          done
+
+      - name: Run course unit tests
+        run: python -m unittest discover -s tests -v
